@@ -95,14 +95,6 @@ The pod listing should appear as a `list` request in the timeline. Keep generate
 - The routine fixture exposed a configuration bug: the script accepted `--expected-actor lab-admin`, but both rules still compared the username with the hard-coded default. The model correctly summarized the alert produced by the script.
 - Updated both rules to use the configured expected actor. Verified that the synthetic routine report contains two events and zero alerts, and the AI summary correctly reported zero alerts. Reran all four replay cases after the fix.
 
-### Release preparation
-
-- Prepared the GitHub quick start and reran all three synthetic cases in a clean directory containing only the proposed release files. Verified the timeline entry counts, alert counts, and JSON output.
-
-**Next step** — Publish the release files to GitHub, verify the public link, and add it to the CV entry.
-
-**CV bullets for the completed milestones**
-
 - Built a local Kubernetes security lab using Docker and kind, configured Kubernetes API audit logging, and captured and verified real API activity for offline analysis.
 - Developed a Python CLI that reconstructs Kubernetes audit timelines, deduplicates records by audit ID, and applies two detection rules. Evaluated AI-assisted triage manually across three synthetic scenarios.
 
