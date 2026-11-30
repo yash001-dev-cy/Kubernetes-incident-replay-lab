@@ -1,0 +1,29 @@
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: my-replay-lab
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: ./audit-policy.yaml
+        containerPath: /etc/kubernetes/replay-audit-policy.yaml
+        readOnly: true
+    kubeadmConfigPatches:
+      - |
+        apiVersion: kubeadm.k8s.io/v1beta4
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            - name: audit-policy-file
+              value: /etc/kubernetes/replay-audit-policy.yaml
+            - name: audit-log-path
+              value: /var/log/replay-audit/audit.jsonl
+          extraVolumes:
+            - name: replay-audit-policy
+              hostPath: /etc/kubernetes/replay-audit-policy.yaml
+              mountPath: /etc/kubernetes/replay-audit-policy.yaml
+              readOnly: true
+              pathType: File
+            - name: replay-audit-logs
+              hostPath: /var/log/replay-audit
+              mountPath: /var/log/replay-audit
+              pathType: DirectoryOrCreate

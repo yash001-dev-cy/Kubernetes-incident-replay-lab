@@ -1,0 +1,13 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - RequestReceived
+rules:
+  - level: Metadata
+    namespaces: ["replay-lab"]
+    resources:
+      - group: ""
+        resources: ["pods", "pods/exec"]
+      - group: rbac.authorization.k8s.io
+        resources: ["rolebindings"]
+  - level: None
